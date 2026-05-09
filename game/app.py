@@ -9,7 +9,7 @@ from game.progression import apply_upgrade
 from game.ui import build_overlay_lines, draw_screen, read_key
 
 
-def _build_monster(name, char, position, hp, attack, defense, xp_reward, is_boss=False):
+def _build_monster(name, char, position, hp, attack, defense, xp_reward, is_boss=False, aggro_range=0):
     return Entity(
         name=name,
         char=char,
@@ -17,6 +17,7 @@ def _build_monster(name, char, position, hp, attack, defense, xp_reward, is_boss
         blocks_movement=True,
         fighter=Fighter(max_hp=hp, hp=hp, attack=attack, defense=defense, xp_reward=xp_reward),
         is_boss=is_boss,
+        aggro_range=aggro_range,
     )
 
 
@@ -31,12 +32,12 @@ def create_game(seed: int | None = None):
         is_player=True,
     )
     monsters = [
-        _build_monster("Goblin", "g", monster_spawns[0], 8, 3, 0, 5),
-        _build_monster("Goblin", "g", monster_spawns[1], 8, 3, 0, 5),
-        _build_monster("Goblin", "g", monster_spawns[2], 8, 3, 0, 5),
-        _build_monster("Brute", "B", monster_spawns[3], 14, 5, 1, 10),
-        _build_monster("Brute", "B", monster_spawns[4], 14, 5, 1, 10),
-        _build_monster("Boss", "M", boss_start, 16, 5, 1, 20, is_boss=True),
+        _build_monster("Goblin", "g", monster_spawns[0], 8, 3, 0, 5, aggro_range=4),
+        _build_monster("Goblin", "g", monster_spawns[1], 8, 3, 0, 5, aggro_range=4),
+        _build_monster("Goblin", "g", monster_spawns[2], 8, 3, 0, 5, aggro_range=4),
+        _build_monster("Brute", "B", monster_spawns[3], 14, 5, 1, 10, aggro_range=3),
+        _build_monster("Brute", "B", monster_spawns[4], 14, 5, 1, 10, aggro_range=3),
+        _build_monster("Boss", "M", boss_start, 16, 5, 1, 20, is_boss=True, aggro_range=6),
     ]
     item_catalog = build_item_catalog()
     game = GameState(

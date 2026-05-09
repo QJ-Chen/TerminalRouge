@@ -28,6 +28,7 @@ class Entity:
     fighter: Fighter
     is_player: bool = False
     is_boss: bool = False
+    aggro_range: int = 0
 
 
 @dataclass
